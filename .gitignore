@@ -1,0 +1,15 @@
+# Виртуальное окружение Python
+.venv/
+venv/
+
+# Кэш Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# Файлы конфигурации (если есть)
+.env

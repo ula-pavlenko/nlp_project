@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Stylometry App</title>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Библиотека для графика, достается с ближайшего сервера через Content Delivery Network (cdn) -- серверов по всему миру с копиями библиотек !-->
+        <link rel="stylesheet" href="/static/style.css"> <!-- указываем URL-префикс, соответствующий app.mount() из main.py -->
+
+    </head>
+    <body>
+        <h1>Анализ авторства текста (жанр фэнтези)</h1>
+        <p>Вставьте фрагмент текста на английском языке (до 2500 символов):</p>
+
+        <textarea id="inputText" placeholder="Once upon a time..."></textarea>
+        <button id="analyzeButton" onclick="analyzeText()">Анализировать</button>
+
+        <div id="errorBox" class="error"></div>
+
+        <div id="resultBox" class="result-box">
+            <div class="verdict" id="verdictAuthor"></div>
+            <div class="score" id="verdictScore"></div>
+
+            <h2>Распределение вероятностей:</h2>
+            <canvas id="scoreChart" width="400", height="200"></canvas> <!-- canvas создает пустую прямоугольную область для будущего графика !-->
+
+            <h2>Стилевой профиль текста:</h2>
+            <table class="features-table" id="featuresTable">
+                <thead>
+                    <tr><th>Стилистический признак</th><th>Во фрагменте</th><th>У автора (по эталону)</th><th>Разница</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <script src="/static/script.js"></script> <!-- указываем URL-префикс, соответствующий app.mount() из main.py -->
+    </body>
+</html>

@@ -1,5 +1,5 @@
 /* Подключаем современный шрифт Inter и моноширинный JetBrains Mono */
-@import url('https://googleapis.com');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 :root {
     --primary: #4f46e5;
@@ -36,7 +36,7 @@ body {
 /* --- Заголовки --- */
 h1 {
     background: linear-gradient(135deg, #1e293b 0%, #4f46e5 50%, #7c3aed 100%);
-    -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     text-align: center;
     margin-bottom: 32px;

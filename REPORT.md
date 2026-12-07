@@ -87,6 +87,8 @@ LogisticRegression(solver='lbfgs', C=1.0, class_weight='balanced', max_iter=1000
 * **База данных:** MongoDB используется только на этапе подготовки (скрипты `data/seed.py` и `scripts/build_dataset.py`). В рантайме сервиса база данных не используется.
 * **Технологии:** Python 3.14, FastAPI, Uvicorn, scikit-learn, pandas, MongoDB, HTML5, CSS3, JavaScript, Chart.js.
 * **Структура репозитория:** 
+
+```text
 Project_nlp_web/
 ├── app/                        # Веб-приложение FastAPI
 │   ├── __init.py               # Файл пакета приложения
@@ -113,6 +115,7 @@ Project_nlp_web/
 │   └── train.py                # Обучение модели, оценка метрик, сохранение пайплайна
 ├── requirements.txt            # Зависимости Python
 └── readme.md                   # Документация проекта
+```
 
 ---
 
@@ -141,8 +144,8 @@ Project_nlp_web/
 * **Компоненты:** Поле ввода `textarea`, кнопка «Анализировать», блок с ошибками (`errorBox`), блок с результатами (`resultBox`), вердикт, график `Chart.js`, таблица стилей.
 * **Макет:** Минималистичный дизайн в светлых тонах. Обновлен (добавлены тени, свечение кнопок, плавные анимации).
 * **Скриншоты:**
-* <img width="1430" height="749" alt="image" src="https://github.com/user-attachments/assets/535b1434-9540-47f0-acc6-c03f37b211bf" />
 
+<img width="1430" height="749" alt="image" src="https://github.com/user-attachments/assets/535b1434-9540-47f0-acc6-c03f37b211bf">
 
 ---
 

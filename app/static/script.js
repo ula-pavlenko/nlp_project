@@ -7,7 +7,7 @@ async function analyzeText() {
     const resultBox = document.getElementById('resultBox');
 
     errorBox.innerText=''; // очистить текст внутри блока с ошибками
-    resultBox.style.display = 'none';
+    resultBox.classList.remove('show'); // .show отображает результаты в css
 
     if (!text || text.trim().length === 0) { // если нет текста ИЛИ длина обрезанного по краям текста (аналог strip()) -- 0, то ошибка
         errorBox.innerText = 'Пожалуйста, введите текст.';
@@ -43,7 +43,7 @@ async function analyzeText() {
 }
 
 function displayResults(data) {
-    document.getElementById('resultBox').style.display = 'block';
+    document.getElementById('resultBox').classList.add('show'); // добавляем отображение результатов в css
 
     // Вердикт
     document.getElementById('verdictAuthor').innerText = `Наиболее вероятный автор: ${data.suspected_author.toUpperCase()}`;

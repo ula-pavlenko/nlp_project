@@ -1,22 +1,23 @@
-/* Подключаем современный шрифт Inter и моноширинный JetBrains Mono */
+/* Подключаем современный шрифт Inter и моноширинный JetBrains Mono из Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
+/* В корневом элементе создаем глобальные переменные со стилями */ 
 :root {
-    --primary: #4f46e5;
+    --primary: #4f46e5; /* основная расцветка */
     --primary-hover: #4338ca;
     --accent: #7c3aed;
-    --bg-main: #f8fafc;
-    --card-bg: rgba(255, 255, 255, 0.85);
+    --bg-main: #f8fafc; /* основной цвет фона */
+    --card-bg: rgba(255, 255, 255, 0.85); /* цвет фона карточки для ввода текста пользователем */
     --text-main: #0f172a;
-    --text-muted: #64748b;
+    --text-muted: #64748b; /* цвет текста для вспомогательных записей */
     --border-color: #e2e8f0;
-    --success: #059669;
+    --success: #059669; /* для вердикта по автору */
     --success-bg: #ecfdf5;
-    --danger: #dc2626;
+    --danger: #dc2626; /* для обработки ошибок */
     --danger-bg: #fef2f2;
 }
 
-/* --- Общий фон и шрифт --- */
+/* Общий фон и шрифт */
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     max-width: 820px;
@@ -26,18 +27,18 @@ body {
     /* Мягкие декоративные градиентные пятна на фоне */
     background-color: var(--bg-main);
     background-image: 
-        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.08) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.08) 0px, transparent 50%);
-    background-attachment: fixed;
+        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.08) 0px, transparent 50%), /* два радиальных градиента: в левом верхнем углу */
+        radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.08) 0px, transparent 50%); /* и в правом верхнем углу, к 50% экрана становится прозрачным */
+    background-attachment: fixed; /* фиксация фона с градиентами при скролле страницы */
     line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+    -webkit-font-smoothing: antialiased; /* сглаживание шрифта, убирает жирность */
 }
 
-/* --- Заголовки --- */
+/* Заголовки */
 h1 {
-    background: linear-gradient(135deg, #1e293b 0%, #4f46e5 50%, #7c3aed 100%);
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background: linear-gradient(135deg, #1e293b 0%, #4f46e5 50%, #7c3aed 100%); /* линейный градиент с наклоном в 135 градусов (по диагонали) */
+    background-clip: text; /* градиентный фон только на буквах в тексте */
+    -webkit-text-fill-color: transparent; /* сделать буквы прозрачными под заливку градиентом */
     text-align: center;
     margin-bottom: 32px;
     font-size: 2.2rem;
@@ -56,7 +57,7 @@ h2 {
     margin-bottom: 16px;
 }
 
-/* --- Поле ввода (textarea) --- */
+/* Поле ввода (textarea) */
 textarea {
     font-family: 'JetBrains Mono', 'Consolas', monospace;
     width: 100%;
@@ -64,16 +65,16 @@ textarea {
     padding: 18px;
     margin-bottom: 18px;
     background: var(--card-bg);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px); /* фильтр для размытия фона */
     border: 1.5px solid var(--border-color);
     border-radius: 14px;
     box-sizing: border-box;
     font-size: 14.5px;
     line-height: 1.6;
     color: var(--text-main);
-    resize: vertical;
+    resize: vertical; /* возможно растягивание поля по вертикали (вверх-вниз) */
     box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); /* анимирование всех свойств, длительность анимации четверть секунды, функция плавности: медленное начало, ускорение и замедление в конце */
 }
 
 textarea::placeholder {
@@ -84,14 +85,14 @@ textarea:hover {
     border-color: #cbd5e1;
 }
 
-textarea:focus {
-    outline: none;
+textarea:focus { /* клик по области ввода текста */
+    outline: none; /* убирается стандартная рамка выделения элемента (синяя или черная в браузере) */
     background: #ffffff;
     border-color: var(--primary);
     box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12), 0 8px 25px -5px rgba(15, 23, 42, 0.06);
 }
 
-/* --- Кнопка с градиентом и тактильным откликом --- */
+/* Кнопка с градиентом и тактильным откликом */
 button {
     padding: 14px 28px;
     background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
@@ -109,14 +110,14 @@ button {
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-button:hover:not(:disabled) {
-    transform: translateY(-2px);
+button:hover:not(:disabled) { /* когда кнопка активна, при наведении мыши создается эффект */
+    transform: translateY(-2px); /* сдвиг по оси Y вверх на 2 px, кнопка "подпрыгивает" */
     box-shadow: 0 8px 22px rgba(79, 70, 229, 0.45);
-    filter: brightness(1.05);
+    filter: brightness(1.05); /* увеличение яркости кнопки на 5 %, становится чуть светлее */
 }
 
-button:active:not(:disabled) {
-    transform: translateY(0) scale(0.99);
+button:active:not(:disabled) { /* когда кнопка активна, при нажатии на нее */
+    transform: translateY(0) scale(0.99); /* возвращение в прежнее положение по Y и уменьшение в размере на 1% */
     box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
 }
 
@@ -128,7 +129,7 @@ button:disabled {
     transform: none;
 }
 
-/* --- Блок с результатами (эффект стекла) --- */
+/* Блок с результатами (эффект стекла) */
 .result-box {
     margin-top: 30px;
     padding: 30px;
@@ -145,20 +146,20 @@ button:disabled {
 .result-box.show {
     display: block;
     animation: slideUpFade 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
+} /* анимация описана ниже в сценарии, длительность: чуть больше полсекунды, функция плавности: стремительно вначале, замедление в конце; forwards сохраняет конечное состояние элемента*/
 
 @keyframes slideUpFade {
     0% { 
-        opacity: 0; 
-        transform: translateY(18px) scale(0.98); 
+        opacity: 0; /* прозрачный (невидимый) блок в начале анимации */
+        transform: translateY(18px) scale(0.98); /* сдвиг по Y вниз, уменьшение в размере на 2%*/
     }
     100% { 
-        opacity: 1; 
-        transform: translateY(0) scale(1); 
+        opacity: 1; /* блок полностью виден */
+        transform: translateY(0) scale(1); /* возвращается в прежнее состояние */
     }
 }
 
-/* --- Вердикт и уверенность --- */
+/* Вердикт и уверенность */
 .verdict {
     font-size: 26px;
     font-weight: 700;
@@ -181,16 +182,16 @@ button:disabled {
     text-align: center;
 }
 
-/* --- Таблица признаков --- */
+/* Таблица признаков */
 .features-table {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
+    border-collapse: separate; /* отдельные границы у каждой ячейки */
+    border-spacing: 0; /* убирает пространство между границами (пустые зазоры) */
     margin-top: 16px;
     background-color: #ffffff;
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    overflow: hidden;
+    overflow: hidden; /* скрыть элементы, вылезающие за пределы таблицы (при скруглении углов) */
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
 }
 
@@ -211,11 +212,11 @@ button:disabled {
 }
 
 .features-table tr:last-child td {
-    border-bottom: none;
+    border-bottom: none; /* после ячеек последней строки убрать нижнюю границу (чтобы не было наслоения границ) */
 }
 
 .features-table tbody tr {
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease; /* плавный переход цвета фона при перемещении по строкам */
 }
 
 .features-table tbody tr:hover {
@@ -223,7 +224,7 @@ button:disabled {
 }
 
 /* Выделение кода/признаков в первой колонке таблицы */
-.features-table td:first-child {
+.features-table td:first-child { /* первый столбец таблицы: первая ячейка каждой строки */
     font-family: 'JetBrains Mono', monospace;
     font-weight: 500;
     color: var(--primary);
@@ -245,6 +246,6 @@ button:disabled {
 
 @keyframes shake {
     0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    75% { transform: translateX(5px); }
+    25% { transform: translateX(-5px); } /* Сдвиг влево по Х на 25% анимации (через 0.1 сек) */
+    75% { transform: translateX(5px); } /* Сдвиг вправо по Х на 75% анимации (через 0.3 сек) */
 }
